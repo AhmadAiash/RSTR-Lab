@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSTR Lab | Australian University</title>
+<meta name="claude:search" content="Website for the Road Safety and Transport Research (RSTR) Lab at Australian University, Kuwait. Visitors read about road safety research, the BeamNG.tech driving simulator with eye tracking, a data hub with more than 2.4 million physiological samples, the Driver Attention Monitoring project, a filterable list of publications with DOI links and events, and team members, and can find contact details. Styled like motorway signage over an animated night road, in university blue and orange.">
+<meta name="description" content="Road Safety and Transport Research (RSTR) Lab, Australian University, Mishref, Kuwait. Driving simulation, driver attention and road safety research.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23fff'/%3E%3Cpath d='M24 8h12L22 56H10zM44 8h12L42 56H30z' fill='%232e8b47'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Saira:wdth,wght@125,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, public-service, precise — a university lab that works with ministries.
+   IDEA: the motorway — section titles are blue direction signs, the hero is a night drive in the simulator.
+   PICTURE: full-width animated first-person road with a live HUD.
+   COLOUR and TYPE: AU blue #1d4f9c dominant, asphalt #15181d support, AU orange #f07c1b accent; Overpass (highway-sign lettering).
+   LAYOUT: full-bleed bands, content to 1240px, photo pairs in two columns, stacks under 600px. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1216);--panel:light-dark(#ffffff,#181c22);--ink:light-dark(#14181e,#e9ecf1);--muted:light-dark(#525b68,#9aa4b2);--line:light-dark(#dde1e7,#2a3039);--blue:#1d4f9c;--blue2:light-dark(#1d4f9c,#6f9be0);--orange:#f07c1b;--asphalt:#15181d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}h3{font-size:21px;font-weight:800}
+a{color:var(--blue2)}img{display:block;max-width:100%}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:19px;color:var(--muted);max-width:68ch;margin:14px 0 0}
+.sign{display:inline-flex;align-items:center;gap:12px;background:var(--blue);color:#fff;border:3px solid #fff;outline:2px solid var(--blue);border-radius:10px;padding:10px 18px 8px;margin-bottom:22px}
+.sign svg{width:22px;height:22px;flex:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:12px 22px 10px;border-radius:999px;font:700 16px Overpass,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.o{background:var(--orange);color:#14181e}.btn.g{border-color:currentColor;color:inherit;background:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--asphalt) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;flex:none}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{width:38px;height:34px;flex:none}
+.wm{display:grid;justify-items:center;font-family:Saira,Overpass,sans-serif;font-stretch:125%;font-weight:700;line-height:.95}
+.wm b{font-size:26px;letter-spacing:.03em}.wm span{font-size:14px;font-weight:600;letter-spacing:.02em}
+.brand small{font-weight:400;font-size:13px;color:#b9c2cf;line-height:1.2;border-left:1px solid #ffffff33;padding-left:12px}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;color:#dfe5ee;text-decoration:none;font-size:15px;font-weight:600;padding:10px 12px 8px;border-radius:8px}
+.links a:hover{background:#ffffff1a;color:#fff}
+@media(max-width:900px){.brand small{display:none}}
+@media(max-width:600px){.nav .wrap{flex-wrap:wrap;gap:4px}.links{margin:0 -8px;width:calc(100% + 16px)}}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="RSTR Lab home"><span class="logo"><svg viewBox="0 0 38 34" aria-hidden="true"><path d="M13 0h9L9 34H0z" fill="#2e8b47"/><path d="M29 0h9L25 34h-9z" fill="#2e8b47"/></svg><span class="wm"><b>RSTR</b><span>Lab</span></span></span><small>Road Safety &amp; Transport<br>Research Lab</small></a>
+    <div class="links">
+      <a href="#research">Research</a><a href="#simulator">Simulator</a><a href="#data">Data hub</a><a href="#project">Project</a><a href="#publications">Publications &amp; events</a><a href="#team">Team</a><a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+.hero{position:relative;background:var(--asphalt);color:#fff;min-height:min(88vh,760px);display:grid;align-items:end;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;z-index:2;width:100%;max-width:1240px;margin:0 auto;padding:clamp(120px,18vh,200px) max(5vw,16px) 28px}
+@media(max-width:600px){.hero .in{padding-top:330px}}
+.plate{background:var(--blue);border:4px solid #fff;outline:3px solid var(--blue);border-radius:16px;padding:clamp(18px,3vw,30px) clamp(20px,3.5vw,38px);max-width:760px;box-shadow:0 24px 60px #0008}
+.plate .k{display:flex;gap:10px;align-items:center;font-weight:600;color:#cfe0ff;font-size:15px;margin-bottom:10px}
+.plate .k b{background:var(--orange);color:#14181e;border-radius:5px;padding:2px 8px 0;font-size:14px}
+.plate h1{font-size:clamp(34px,5.4vw,60px);font-weight:800;line-height:1.02}
+.plate p{margin:14px 0 0;font-size:18px;color:#e4ecfa;max-width:56ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hud{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font:600 14px/1 ui-monospace,Menlo,monospace;color:#9fe3b4}
+.hud span{display:flex;gap:6px;align-items:center}.hud em{font-style:normal;color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc78;box-shadow:0 0 10px #3ddc78}
+</style>
+<header class="hero" id="top">
+  <canvas id="road" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="plate">
+      <div class="k"><b>RSTR</b> Australian University · College of Engineering · Kuwait</div>
+      <h1>Road Safety and Transport Research Lab</h1>
+      <p>We study how drivers see, decide and react, and generate Kuwait's richest driver-behaviour data: more than 2.4 million physiological and eye-tracking samples from our research-grade driving simulator.</p>
+      <div class="cta"><a class="btn o" href="#data">Explore our data hub</a><a class="btn g" href="#contact">Work with us</a></div>
+    </div>
+    <div class="hud" aria-label="Simulator status">
+      <span><i class="dot"></i>SIM ACTIVE</span><span>ENGINE <em>BeamNG.tech</em></span><span>SPEED <em id="spd">80</em> km/h</span><span>HANDS <em id="hands">2/2</em></span><span>GAZE <em id="gaze">ON ROAD</em></span><span>EYE TRACKING <em>LIVE</em></span><span>SAMPLES <em>2.4M+</em></span>
+    </div>
+  </div>
+</header>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.card p{margin:8px 0 0;color:var(--muted);font-size:16px}
+.card .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue2);margin-bottom:14px}
+.card .ic svg{width:24px;height:24px}
+.card.lead{grid-column:span 3;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start;background:var(--blue);color:#fff;border:0}
+.card.lead .ic{background:#fff;color:var(--blue);grid-row:span 2;width:56px;height:56px}
+.card.lead p{color:#dce7fb;font-size:17px;max-width:80ch}.card.lead h3{font-size:26px}
+.grid3>.card:last-child{grid-column:span 2}
+@media(max-width:900px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.card.lead{grid-column:span 2}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.grid3>.card:last-child{grid-column:auto}.card.lead{grid-column:auto;grid-template-columns:minmax(0,1fr)}.card.lead .ic{grid-row:auto}}
+</style>
+<section class="band" id="research">
+  <div class="wrap">
+    <div class="sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Research</span></div>
+    <h2>Road safety first, across the whole transport system</h2>
+    <p class="lede">Our core focus is road safety. Around it, we work across the disciplines that shape how people move and how risk builds up on the road.</p>
+    <div class="grid3">
+      <div class="card lead"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><h3>Road safety</h3><p>Crash risk, driver distraction and inattention, speeding and unsafe behaviour, and evidence-based countermeasures for Kuwait and the Gulf region.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Human factors &amp; driver attention</h3><p>Where drivers look, how long they look away, and how attention changes with workload, fatigue and distraction.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 14.5V21M9.6 11.2 3.4 9.5M14.4 11.2l6.2-1.7"/></svg></div><h3>Driving simulation</h3><p>Controlled, repeatable scenarios in BeamNG.tech to test situations that would be unsafe or impossible to study on real roads.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20 9 4M20 20 15 4M12 6v2M12 11v2M12 16v3"/></svg></div><h3>Transportation engineering</h3><p>Road design, traffic operations and the infrastructure decisions that make safe driving easier.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17 10 8h5l3 9M9 8h3"/></svg></div><h3>Sustainable urban mobility</h3><p>Safer, cleaner and more accessible ways of moving people through growing cities.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Applied data analytics</h3><p>Turning simulator telemetry, eye-tracking and crash data into findings that policy makers can act on.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sim{background:var(--asphalt);color:#eef1f5}
+.sim .lede{color:#aab4c2}
+.simgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:36px}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.feat li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:16px;border:1px solid #2c333d;border-radius:12px;background:#1b1f26}
+.feat b{display:block;color:#fff}.feat span{color:#aab4c2;font-size:15.5px}
+.feat i{width:30px;height:30px;border-radius:8px;background:var(--orange);display:grid;place-items:center;font-style:normal;font-weight:800;color:#14181e}
+.beam{display:inline-flex;align-items:center;gap:10px;margin-top:20px;background:#fff;color:#14181e;border-radius:10px;padding:10px 16px 8px;font-weight:800}
+.beam small{font-weight:400;color:#525b68}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0}
+.ph{position:relative;display:block;width:100%;padding:0;border:0;background:#222;border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/5}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ph:hover img{transform:scale(1.04)}
+.ph::after{content:"";position:absolute;inset:10px;border:2px solid #ffffff55;border-radius:8px;pointer-events:none;clip-path:polygon(0 0,22% 0,22% 3px,3px 3px,3px 22%,0 22%,0 78%,3px 78%,3px calc(100% - 3px),22% calc(100% - 3px),22% 100%,78% 100%,78% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 78%,100% 78%,100% 22%,calc(100% - 3px) 22%,calc(100% - 3px) 3px,78% 3px,78% 0,100% 0,100% 100%,0 100%)}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}
+.sim figcaption{color:#aab4c2}
+@media(max-width:900px){.simgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.photos{grid-template-columns:minmax(0,1fr)}.ph{aspect-ratio:4/3}}
+</style>
+<section class="band sim" id="simulator">
+  <div class="wrap">
+    <div class="sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><span>Driving Simulator Lab</span></div>
+    <h2>A research-grade cockpit, built around the driver</h2>
+    <p class="lede">Participants drive realistic road scenarios while we record what they do with the wheel and pedals and exactly where their eyes go.</p>
+    <div class="simgrid">
+      <div>
+        <ul class="feat">
+          <li><i>1</i><div><b>Realistic driving</b><span>Physics-based vehicle simulation with a full steering wheel, pedals and racing-style seat.</span></div></li>
+          <li><i>2</i><div><b>Eye tracking</b><span>Wearable eye-tracking glasses and screen markers show where and how long the driver looks.</span></div></li>
+          <li><i>3</i><div><b>Controlled scenarios</b><span>Highways, urban streets, distractions and hazards that can be repeated exactly for every participant.</span></div></li>
+          <li><i>4</i><div><b>Synchronised data</b><span>Speed, lane position, steering, braking and gaze, recorded together for analysis.</span></div></li>
+        </ul>
+        <div class="beam"><svg width="20" height="20" viewBox="0 0 24 24" fill="#f05a28"><path d="M3 12 14 4v16z"/><circle cx="18" cy="12" r="3"/></svg>BeamNG.tech <small>simulation platform</small></div>
+      </div>
+      <div class="photos">
+        <figure><button class="ph" data-full="images/simulator-rig.jpg" data-cap="The RSTR driving simulator cockpit with eye-tracking screen markers."><img src="images/simulator-rig.jpg" alt="Driving simulator cockpit with steering wheel, seat and monitor fitted with eye-tracking markers" loading="lazy"></button><figcaption>The simulator cockpit, with eye-tracking markers on the screen.</figcaption></figure>
+        <figure><button class="ph" data-full="images/simulator-trial.jpg" data-cap="A participant drives a BeamNG.tech scenario wearing eye-tracking glasses while researchers observe."><img src="images/simulator-trial.jpg" alt="Participant wearing eye-tracking glasses drives a simulated highway while two researchers watch" loading="lazy"></button><figcaption>A live trial: a participant drives with eye-tracking glasses as researchers record.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.data{background:var(--blue);color:#fff}
+.data .lede{color:#dce7fb}
+.data .sign{background:#fff;color:var(--blue);border-color:#fff;outline-color:#fff}
+.stats{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.stat{background:#ffffff14;border:1px solid #ffffff2e;border-radius:16px;padding:22px}
+.stat b{display:block;font-size:clamp(34px,4.6vw,56px);font-weight:800;line-height:1}
+.stat span{display:block;margin-top:10px;color:#dce7fb;font-size:15.5px;line-height:1.4}
+.stat.big{background:#fff;color:var(--blue);border:0}
+.stat.big b{font-size:clamp(48px,7vw,84px);color:var(--blue)}
+.stat.big span{color:#30466b;font-size:17px}
+.dcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
+.dcols h3{margin-bottom:14px}
+.streams{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.streams li{display:grid;grid-template-columns:12px 1fr;gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid #ffffff26}
+.streams li::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--orange);margin-top:6px}
+.streams b{display:block}.streams span{color:#dce7fb;font-size:15.5px}
+.offer{display:grid;gap:12px}
+.offer div{background:#ffffff14;border:1px solid #ffffff2e;border-radius:14px;padding:16px 18px}
+.offer b{display:block}.offer span{color:#dce7fb;font-size:15.5px}
+.data .btn.o{margin-top:18px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat.big{grid-column:span 2}.dcols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}.stat.big{grid-column:auto}}
+</style>
+<section class="band data" id="data">
+  <div class="wrap">
+    <div class="sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg><span>Data hub</span></div>
+    <h2>Kuwait's hub for driver behaviour data</h2>
+    <p class="lede">RSTR Lab is not only a research lab, it is a data generator. Every simulator session produces rich, synchronised data on how real drivers look, react and control the vehicle, collected under controlled and repeatable conditions that are impossible to achieve on public roads.</p>
+    <div class="stats">
+      <div class="stat big"><b>2.4M+</b><span>physiological and eye-tracking samples already collected</span></div>
+      <div class="stat"><b>107</b><span>drivers tested across different simulator experiments (60 + 47)</span></div>
+      <div class="stat"><b>1,000+</b><span>driver behaviour survey responses</span></div>
+      <div class="stat"><b>4</b><span>synchronised data streams per session</span></div>
+    </div>
+    <div class="dcols">
+      <div>
+        <h3>What we capture</h3>
+        <ul class="streams">
+          <li><div><b>Eye tracking</b><span>Gaze position, fixations, glances away from the road and where attention goes.</span></div></li>
+          <li><div><b>Physiological signals</b><span>Pupil response and other measures of workload, stress and recovery.</span></div></li>
+          <li><div><b>Vehicle telemetry</b><span>Speed, lane position, steering, braking and acceleration from BeamNG.tech.</span></div></li>
+          <li><div><b>Driver profiles</b><span>Questionnaires on demographics, experience and risk attitudes, linked to each session.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <h3>How partners can use it</h3>
+        <div class="offer">
+          <div><b>Custom data collection</b><span>We design scenarios and recruit drivers to generate the data your question needs.</span></div>
+          <div><b>Research partnerships</b><span>Joint studies and publications built on our existing datasets.</span></div>
+          <div><b>Evidence for policy</b><span>Analysis and insight for road-safety authorities, ministries and fleet operators.</span></div>
+        </div>
+        <a class="btn o" href="#contact">Discuss a data partnership</a>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.who{display:grid;gap:10px;margin-top:24px}
+.who div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.who span{color:var(--muted)}
+.serve{display:grid;gap:14px}
+.serve .card{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center}
+.serve .card b{width:52px;height:52px;border-radius:50%;background:var(--orange);color:#14181e;display:grid;place-items:center;font-size:22px}
+.serve .card p{margin:4px 0 0}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="project">
+  <div class="wrap proj">
+    <div>
+      <div class="sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Flagship project</span></div>
+      <h2>AU Driver Attention Monitoring</h2>
+      <p class="lede">Kuwait's research-grade driving simulation, training and road-safety service: supervised, simulator-based driver-attention training, testing and research.</p>
+      <div class="who">
+        <div><b>Dr. Ahmad Aiash</b><span>Principal Investigator</span></div>
+        <div><b>Dr. Ahmed Assad</b><span>Co-Principal Investigator</span></div>
+      </div>
+    </div>
+    <div class="serve">
+      <div class="card"><b>1</b><div><h3>Companies</h3><p>Attention testing and training for professional and fleet drivers.</p></div></div>
+      <div class="card"><b>2</b><div><h3>New drivers</h3><p>Safe, supervised practice with hazards before facing them on real roads.</p></div></div>
+      <div class="card"><b>3</b><div><h3>Ministry of Interior</h3><p>Evidence and research support for road-safety policy and driver licensing.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pubs{background:color-mix(in srgb,var(--blue) 7%,var(--bg))}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px 6px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;background:var(--panel);border:1.5px solid var(--line);color:var(--ink)}
+.chip:hover{border-color:var(--blue2);color:var(--blue2)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{min-height:44px;padding:10px 16px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:700 15px Overpass,sans-serif;cursor:pointer}
+.tab span{color:var(--muted);font-weight:600;margin-left:4px}
+.tab[aria-pressed=true]{background:var(--asphalt);border-color:var(--asphalt);color:#fff}
+.tab[aria-pressed=true] span{color:#aab4c2}
+:root[data-theme=dark] .tab[aria-pressed=true],.tab[aria-pressed=true]{outline:1px solid #ffffff22}
+.plist{display:grid;gap:14px;margin-top:30px}
+.pub{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,26px)}
+.pub:hover{border-color:color-mix(in srgb,var(--blue2) 45%,var(--line))}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.yr{background:var(--asphalt);color:#fff;font-weight:800;font-size:13px;border-radius:7px;padding:3px 9px 1px}
+.ven{font-weight:700;font-size:13px;border-radius:7px;padding:3px 9px 1px}
+.t-journal .ven{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue2)}
+.t-conference .ven{background:color-mix(in srgb,#2e8b47 16%,transparent);color:light-dark(#22703a,#6fcf8c)}
+.t-event .ven{background:color-mix(in srgb,var(--orange) 20%,transparent);color:light-dark(#9a4a07,#ffb06a)}
+.pub h3{font-size:19px;line-height:1.3}
+.au{margin:6px 0 0;font-size:15.5px}.au b{color:var(--blue2)}
+.nt{margin:4px 0 0;font-size:15px;color:var(--muted)}
+.doi{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:46px;justify-content:center;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);font-weight:800;font-size:15px;white-space:nowrap}
+.doi small{font-weight:400;font-size:12.5px;color:var(--muted);max-width:210px;overflow:hidden;text-overflow:ellipsis}
+.doi:hover{border-color:var(--blue2);color:var(--blue2)}
+.pub .photos{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.pub .ph{aspect-ratio:3/2}
+.pub .photos.three{grid-template-columns:repeat(3,minmax(0,1fr))}.three .ph{aspect-ratio:3/4}
+.vd{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#000;border-radius:14px}
+@media(max-width:600px){.pub .photos.three{grid-template-columns:minmax(0,1fr)}.three .ph,.vd{aspect-ratio:4/5}}
+.more{display:flex;justify-content:center;margin-top:26px}
+.more button{min-height:46px;padding:12px 22px 10px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font:700 16px Overpass,sans-serif;cursor:pointer}
+.pnote{font-size:13px;color:var(--muted);margin-top:18px;text-align:center}
+@media(max-width:700px){.prow{grid-template-columns:minmax(0,1fr)}.doi{justify-self:start}}
+</style>
+<section class="band pubs" id="publications">
+  <div class="wrap">
+    <div class="phead">
+      <div>
+        <div class="sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 4h11l5 5v11H4z"/><path d="M14 4v6h6M8 14h8M8 17h5"/></svg><span>Publications &amp; milestones</span></div>
+        <h2>Peer-reviewed research, exhibitions and impact</h2>
+        <div class="plinks">
+          <a class="chip" href="https://scholar.google.com/citations?user=q6Is-FYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar profile ↗</a>
+          <a class="chip" href="https://orcid.org/0000-0003-1941-4011" target="_blank" rel="noopener">ORCID 0000-0003-1941-4011 ↗</a>
+        </div>
+      </div>
+      <div class="tabs" id="tabs" aria-label="Filter publications and milestones"></div>
+    </div>
+    <div class="plist" id="plist"></div>
+    <div class="more" id="moreWrap"><button type="button" id="more"></button></div>
+  </div>
+</section>
+
+<style>
+.fac{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:30px}
+.fac .card p{max-width:78ch}
+.fac .card{display:grid;grid-template-columns:128px 1fr;gap:22px;align-items:start}
+.headshot{width:128px;height:128px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:4px solid var(--panel);outline:3px solid var(--blue);background:#ddd}
+.av{width:72px;height:72px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;padding-top:3px}
+.role{color:var(--orange);font-weight:700;font-size:15px;margin-top:2px}
+.fac .card p{font-size:15.5px}
+.grp{display:flex;align-items:baseline;gap:12px;margin:44px 0 16px}
+.grp h3{font-size:24px}.grp span{color:var(--muted);font-size:15px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.person{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.person .av{width:44px;height:44px;font-size:16px;flex:none}
+.person b{display:block;line-height:1.25}.person small{color:var(--muted);font-size:13px}
+.alum .av{background:var(--asphalt);border:2px solid var(--orange)}
+.join{background:var(--orange);color:#14181e;border:0}.join .av{background:#14181e}.join a{color:#14181e;font-weight:700}
+@media(max-width:900px){.fac{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fac .card{grid-template-columns:minmax(0,1fr)}.headshot{width:112px;height:112px}}
+</style>
+<section class="band" id="team">
+  <div class="wrap">
+    <div class="sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg><span>Team</span></div>
+    <h2>The people behind the research</h2>
+    <div class="fac">
+      <div class="card"><img class="headshot" src="images/ahmad-aiash.jpg" alt="Portrait of Dr. Ahmad Aiash"><div><h3>Dr. Ahmad Aiash</h3><div class="role">Founder &amp; Director · Principal Investigator</div><p>Dr. Ahmad Aiash is an Assistant Professor of Civil Engineering at the Australian University (Kuwait) and Founder &amp; Director of the Road Safety and Transport Research (RSTR) Lab. He holds a Ph.D. in Civil Engineering from UPC-BarcelonaTech (Spain), where his doctoral research focused on Vision Zero urban mobility safety, alongside M.Sc. and B.Sc. degrees in Civil Engineering from Kuwait University. His work bridges road safety, driving simulation, and eye-tracking human factors with advanced data analysis and machine learning techniques, including Bayesian networks, ensemble modeling, and explainable AI, across Kuwait, the GCC, and Europe.</p><p><a href="mailto:a.aiash@au.edu.kw">a.aiash@au.edu.kw</a> · <a href="https://scholar.google.com/citations?user=q6Is-FYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p></div></div>
+      <div class="card"><img class="headshot" src="images/ahmed-assad.jpg" alt="Portrait of Dr. Ahmed Assad"><div><h3>Dr. Ahmed Assad</h3><div class="role">Co-Investigator &amp; Senior Collaborator</div><p>Dr. Ahmed Assad is an Assistant Professor of Civil Engineering at the Australian University (Kuwait) and a Co-Investigator and Senior Collaborator at the Road Safety and Transport Research (RSTR) Lab. He holds a Ph.D. in Civil Engineering from Concordia University (Canada), where his doctoral research focused on resilience-driven infrastructure management, and previously conducted research at the University of Alberta (Canada). His work applies advanced data analysis, machine learning, and data mining techniques, alongside stochastic modeling and multi-objective optimization, to Construction 4.0, civil infrastructure asset management (including highway bridges and water networks), and AI-driven driver monitoring and road safety research.</p><p><a href="https://scholar.google.com/citations?user=t7cDSgsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></p></div></div>
+    </div>
+    <div class="grp"><h3>Current students</h3><span id="nCur"></span></div>
+    <div class="people" id="cur"></div>
+    <div class="grp"><h3>Former students &amp; alumni</h3><span id="nAlu"></span></div>
+    <div class="people alum" id="alu"></div>
+  </div>
+</section>
+
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.topics li{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px 5px;font-weight:700;font-size:14.5px}
+.cpanel{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.crow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;padding:clamp(20px,2.6vw,28px);border-bottom:1px solid var(--line)}
+.crow:last-child{border-bottom:0}
+.crow i{width:52px;height:52px;border-radius:12px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue2);display:grid;place-items:center}
+.crow i svg{width:24px;height:24px}
+.lbl{display:block;color:var(--muted);font-size:14px;font-weight:600;margin-bottom:2px}
+.big{font-size:clamp(20px,2.4vw,26px);font-weight:800;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;line-height:1.25}
+.big:hover{color:var(--blue2)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn.s{min-height:44px;padding:10px 18px 8px;font-size:15px}
+.ext{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
+.ext b{background:var(--orange);color:#14181e;border-radius:8px;padding:4px 12px 2px;font-size:17px}
+.ext span{color:var(--muted);font-size:15px}
+#copied{font-size:14px;color:var(--muted);align-self:center}
+@media(max-width:900px){.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.crow{grid-template-columns:minmax(0,1fr)}.crow i{width:44px;height:44px}}
+</style>
+<section class="band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <div class="sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg><span>Contact</span></div>
+      <h2>Partner with RSTR Lab</h2>
+      <p class="lede">Email or call us about any of the following, and we'll get back to you.</p>
+      <ul class="topics"><li>Research collaboration</li><li>Data partnership</li><li>Driver training or testing</li><li>Student projects</li><li>Media</li></ul>
+    </div>
+    <div class="cpanel">
+      <div class="crow"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg></i><div>
+        <span class="lbl">Email</span><a class="big" href="mailto:a.aiash@au.edu.kw?subject=RSTR%20Lab%20enquiry">a.aiash@au.edu.kw</a>
+        <div class="acts"><a class="btn o s" href="mailto:a.aiash@au.edu.kw?subject=RSTR%20Lab%20enquiry">Send us an email</a><button type="button" class="btn g s" id="copyMail">Copy address</button><span id="copied" role="status"></span></div>
+      </div></div>
+      <div class="crow"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></i><div>
+        <span class="lbl">Phone · Australian University</span><a class="big" href="tel:+9651828225">+965 1828 225</a>
+        <div class="ext"><b>Ext. 1341</b><span>Ask for extension 1341 (RSTR Lab)</span></div>
+      </div></div>
+      <div class="crow"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i><div>
+        <span class="lbl">Location</span><span class="big" style="font-size:19px">Civil Engineering Department</span><div style="color:var(--muted)">Australian University, Mishref, Kuwait</div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--asphalt);color:#aab4c2;padding:36px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+dialog{border:0;padding:0;background:transparent;max-width:min(1200px,94vw)}
+dialog::backdrop{background:#000d}
+dialog img{max-height:82vh;width:auto;margin:0 auto;border-radius:10px}
+dialog p{color:#e9ecf1;text-align:center;margin:12px 0 0}
+dialog button{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:24px;cursor:pointer}
+</style>
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">RSTR Lab</b> · Road Safety and Transport Research Lab · Australian University, Kuwait</div>
+    <div><a href="mailto:a.aiash@au.edu.kw">a.aiash@au.edu.kw</a> · <a href="https://scholar.google.com/citations?user=q6Is-FYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · © <span id="yr">2026</span></div>
+  </div>
+</footer>
+<dialog id="lb"><button type="button" aria-label="Close" id="lbx">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<script>
+{
+const current=["Mohamad Abdullah AlAhmad","Abdulrahman Hussain Alruwaie","Aseel Mahmoud Alkhalaf","Soud Jaber Alshamali","Awrad Mohammad Almudhhi","Shouq AlMutairi","Arwa AlFaresy","Anfal Marzouq","Moudhi AlMaghrabi","Jouri AlOmar"];
+const former=["Hasan Alsarraf","Sayed Mazedi","Ali AlMweel","Janan Ashkanani","Nour AlFadhli"];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ini=n=>{const p=n.split(" ");return (p[0][0]+p[p.length-1].replace(/^Al/,"")[0]).toUpperCase()};
+const card=(n,r)=>`<div class="person"><div class="av">${ini(n)}</div><div><b>${esc(n)}</b><small>${r}</small></div></div>`;
+document.getElementById("cur").innerHTML=current.map(n=>card(n,n.startsWith("Mohamad")?"Student Researcher &amp; Co-Author":"Student researcher")).join("")+`<div class="person join"><div class="av">+</div><div><b>Join RSTR Lab</b><small><a href="#contact">Get in touch</a></small></div></div>`;
+document.getElementById("alu").innerHTML=former.map(n=>card(n,"Alumni")).join("");
+document.getElementById("nCur").textContent=current.length+" researchers";
+document.getElementById("nAlu").textContent=former.length+" alumni";
+document.getElementById("yr").textContent=new Date().getFullYear();
+
+const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbc=document.getElementById("lbc");
+document.addEventListener("click",e=>{const b=e.target.closest(".ph");if(!b)return;lbi.src=b.dataset.full;lbi.alt=b.querySelector("img").alt;lbc.textContent=b.dataset.cap;try{lb.showModal()}catch(err){}});
+document.getElementById("lbx").addEventListener("click",()=>lb.close());
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+
+const S="https://scholar.google.com/citations?user=q6Is-FYAAAAJ&hl=en";
+const pubs=[
+{type:"journal",year:"2026",venue:"Traffic Injury Prevention",title:"The impact of roadside advertising density on driver visual attention and safety in Kuwait: An AI-driven analysis of simulator and eye-tracking data",authors:"A. Aiash, A. Assad, M. AlAhmad, H. Alsarraf, S. Mazedi, A. AlMweel, J. Ashkanani, N. AlFadhli & F. Robusté",note:"Traffic Injury Prevention, 1–10 (2026). 2.4 million physiological samples from 60 simulator participants.",doi:"10.1080/15389588.2026.2729620"},
+{type:"event",year:"2026",venue:"Kuwait Social Association",title:"Kuwait Social Association Innovation Exhibition 2026",authors:"Dr. Ahmad Aiash & RSTR Lab student researchers",note:"Showcased the BeamNG.tech driving simulator and the lab's road safety research at the Australian University stand, with live demonstrations for visiting guests and officials.",photos:[["images/ksa-exhibition-team.jpg","The RSTR team at the Australian University stand.","Lab team standing in front of the Australian University exhibition stand"],["images/ksa-exhibition-demo.jpg","A live simulator demonstration for visiting guests.","Student demonstrating the driving simulator to visiting guests"]]},
+{type:"event",year:"2026",venue:"GCC Connect 2026 · Startup Arena",title:"AU Driver Attention Monitoring: Startup Arena Competition",authors:"Dr. Ahmad Aiash (PI), Dr. Ahmed Assad (Co-PI) & Mohamad AlAhmad",note:"Pitched AU Driver Attention Monitoring, Kuwait's research-grade driving simulation, training and road-safety service, at the Startup Arena hosted by the ITEF Kuwait Chapter.",photos:[["images/gcc-connect-pitch.jpg","Dr. Ahmad Aiash presenting at the Startup Arena.","Dr. Ahmad Aiash on stage beside a slide titled AU Driver Attention Monitoring"],["images/gcc-connect-team.jpg","The team at GCC Connect 2026.","Lab team members seated together at the GCC Connect 2026 event"]]},
+{type:"event",year:"2026",venue:"UN House, Kuwait · World Sustainable Transport Day",title:"Invited talk: Transport Planning & Traffic Safety, a safe and accessible journey from home to destination",authors:"Dr. Ahmad Aiash",note:"Invited talk at the Sustainable Transport and Accessibility Forum \"From Home to Destination\", organised with Harek Association for independent living of people with mobility disabilities, marking World Sustainable Transport Day and the launch of the UN Decade of Sustainable Transport. Presented evidence-based frameworks for inclusive urban mobility, 30 km/h traffic calming zones and the 15-minute city.",video:["images/un-talk.mp4","images/un-talk-poster.jpg","Dr. Ahmad Aiash presenting at UN House, Kuwait."],photos:[["images/un-talk-harek-gift.jpg","Exchanging a token of thanks after the talk.","Dr. Ahmad Aiash presenting a gift to a forum participant in front of the presentation screen"],["images/un-talk-un-house.jpg","At UN House, Kuwait, during the forum.","Dr. Ahmad Aiash standing with a forum participant at UN House, Kuwait"]]},
+{type:"journal",year:"2026",venue:"Accepted manuscript",title:"Linking metro adoption to emissions reduction: Behavioral modeling for Kuwait's sustainable mobility transition",authors:"RSTR Lab research group",note:"405-respondent explainable-AI and Bayesian network modeling of public transit adoption."},
+{type:"journal",year:"2025",venue:"Discover Civil Engineering",title:"Motorcycle crash risk in Kuwait: demographic and behavioral insights for road safety",authors:"A. Aiash",note:"Discover Civil Engineering, 2(1), 198 (2025)."},
+{type:"journal",year:"2024",venue:"International Journal of Crashworthiness",title:"Evaluating bicycle lanes and stations safety in Barcelona: a Bayesian network approach to analyse injury severity",authors:"A. Aiash & F. Robusté",note:"International Journal of Crashworthiness, 1–9 (2024).",doi:"10.1080/13588265.2024.2359754"},
+{type:"journal",year:"2024",venue:"European Journal of Trauma and Emergency Surgery",title:"Supervised and unsupervised techniques to analyze risk factors associated with motorcycle crash",authors:"A. Aiash & F. Robusté",note:"European Journal of Trauma and Emergency Surgery, 1–11 (2024)."},
+{type:"journal",year:"2023",venue:"Journal of Ambient Intelligence and Humanized Computing",title:"Support Vector Machine (SVM), Random Forest (RF), Artificial Neural Network (ANN) and Bayesian Network for prediction and analysis of GCC traffic accidents",authors:"S. AlKheder, F. AlRukaibi & A. Aiash",note:"Vol. 14(6), pp. 7331–7339 (2023).",doi:"10.1007/s12652-022-04441-4"},
+{type:"journal",year:"2023",venue:"International Journal of Environmental Studies",title:"Total noise level's passive impact on traffic crashes: a potential distraction indicator",authors:"A. Aiash & F. Robusté",note:"International Journal of Environmental Studies (2023).",doi:"10.1080/00207233.2023.2213131"},
+{type:"conference",year:"2023",venue:"Transportation Research Procedia",title:"Analyzing pedestrians' crash injury risk factors in Barcelona",authors:"A. Aiash & F. Robusté",note:"Transportation Research Procedia, 71, 235–243 (2023)."},
+{type:"conference",year:"2023",venue:"Book chapter",title:"COVID-19 pandemic effects on traffic crash patterns and injuries in Barcelona, Spain: An interpretable approach",authors:"A. Aiash & F. Robusté",note:"In Explainable Artificial Intelligence for Intelligent Transportation Systems (2023)."},
+{type:"conference",year:"2023",venue:"Ph.D. dissertation · UPC-BarcelonaTech",title:"Urban mobility safety in Barcelona: an evaluation of risk factors and techniques to achieve Vision Zero",authors:"A. Aiash",note:"Doctoral thesis, Universitat Politècnica de Catalunya, Spain (2023).",doi:"10.5821/dissertation-2117-407227"},
+{type:"journal",year:"2022",venue:"Int. Journal of Injury Control and Safety Promotion",title:"Traffic accident severity analysis in Barcelona using a binary probit and CHAID tree",authors:"A. Aiash & F. Robusté",note:"Vol. 29(2), pp. 256–264 (2022).",doi:"10.1080/17457300.2021.1998136"},
+{type:"journal",year:"2022",venue:"Natural Hazards",title:"Weather risk contribution to traffic accidents types in Gulf Cooperation Council (GCC) countries",authors:"S. AlKheder, F. AlRukaibi, A. Aiash & A. Al Kader",note:"Natural Hazards, 114(2), 2177–2187 (2022).",doi:"10.1007/s11069-022-05466-w"},
+{type:"journal",year:"2022",venue:"European Journal of Trauma and Emergency Surgery",title:"Analysis of risk factors affecting traffic accident injury in United Arab Emirates (UAE)",authors:"S. AlKheder, F. AlRukaibi & A. Aiash",note:"Vol. 48(6), pp. 4823–4835 (2022).",doi:"10.1007/s00068-022-02010-0"},
+{type:"journal",year:"2022",venue:"Int. Journal of Data Analysis Techniques and Strategies",title:"Location and time factors' effect on types of traffic accident in Kuwait",authors:"S. AlKheder, F. AlRukaibi & A. Aiash",note:"Vol. 14(1), pp. 22–31 (2022)."},
+{type:"journal",year:"2022",venue:"Rev. Int. de Desastres Naturales, Accidentes e Infraestructura Civil",title:"Traffic crash injuries occurrence varieties across Barcelona districts",authors:"A. Aiash & F. Robusté",note:"Revista Internacional de Desastres Naturales, Accidentes e Infraestructura Civil (2022)."},
+{type:"conference",year:"2021",venue:"Transportation Research Procedia",title:"Working hours and traffic accident injuries: case study in Barcelona",authors:"A. Aiash & F. Robusté",note:"Transportation Research Procedia, 58, 678–682 (2021).",doi:"10.1016/j.trpro.2021.11.089"},
+{type:"journal",year:"2020",venue:"ISA Transactions",title:"Risk analysis of traffic accidents' severities: An application of three data mining models",authors:"S. AlKheder, F. AlRukaibi & A. Aiash",note:"ISA Transactions, 106, 213–220 (2020).",doi:"10.1016/j.isatra.2020.06.018"},
+{type:"journal",year:"2020",venue:"Environmental Geochemistry and Health",title:"Vehicle inspection policy and emission analysis in Kuwait",authors:"S. AlKheder, F. AlRukaibi & A. Aiash",note:"Environmental Geochemistry and Health, 42, 3415–3429 (2020).",doi:"10.1007/s10653-020-00584-5"},
+{type:"journal",year:"2019",venue:"Cognition, Technology & Work",title:"Drivers' response to variable message signs (VMS) in Kuwait",authors:"S. AlKheder, F. AlRukaibi & A. Aiash",note:"Cognition, Technology & Work, 21, 457–471 (2019).",doi:"10.1007/s10111-019-00538-7"},
+{type:"conference",year:"2019",venue:"IEOM Conference",title:"Road safety modeling in Kuwait",authors:"S. AlKheder, F. AlRukaibi & A. Aiash",note:"International Conference on Industrial Engineering and Operations Management (IEOM)."}
+];
+const tabsDef=[["all","All"],["journal","Journal articles"],["conference","Conferences, chapters & thesis"],["event","Exhibitions & events"]];
+const tabs=document.getElementById("tabs"),plist=document.getElementById("plist"),more=document.getElementById("more"),moreWrap=document.getElementById("moreWrap");
+let pf="all",open=false;const LIMIT=7;
+const auth=a=>esc(a).replace(/(A\. Aiash|Dr\. Ahmad Aiash)/g,"<b>$1</b>");
+const pubCard=p=>{
+  const link=p.doi?`<a class="doi" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">DOI ↗<small>${esc(p.doi)}</small></a>`:(p.type!=="event"?`<a class="doi" href="${S}" target="_blank" rel="noopener">Google Scholar ↗<small>Full record</small></a>`:"");
+  const vid=p.video?`<figure><video class="vd" controls playsinline preload="none" poster="${p.video[1]}"><source src="${p.video[0]}" type="video/mp4"></video><figcaption>${esc(p.video[2])}</figcaption></figure>`:"";
+  const ph=p.photos?`<div class="photos${p.video?" three":""}">${vid}${p.photos.map(([src,cap,alt])=>`<figure><button class="ph" data-full="${src}" data-cap="${esc(cap)}"><img src="${src}" alt="${esc(alt)}" loading="lazy"></button><figcaption>${esc(cap)}</figcaption></figure>`).join("")}</div>`:"";
+  return `<article class="pub t-${p.type}"><div class="prow"><div><div class="meta"><span class="yr">${esc(p.year)}</span><span class="ven">${esc(p.venue)}</span></div><h3>${esc(p.title)}</h3><p class="au">${auth(p.authors)}</p><p class="nt">${esc(p.note)}</p></div>${link}</div>${ph}</article>`};
+function renderPubs(){
+  const list=pf==="all"?pubs:pubs.filter(p=>p.type===pf);
+  plist.innerHTML=(open?list:list.slice(0,LIMIT)).map(pubCard).join("");
+  moreWrap.hidden=list.length<=LIMIT;
+  more.textContent=open?"Show fewer":`Show all ${list.length} entries`;
+  tabs.innerHTML=tabsDef.map(([k,l])=>`<button type="button" class="tab" data-k="${k}" aria-pressed="${k===pf}">${l}<span>${k==="all"?pubs.length:pubs.filter(p=>p.type===k).length}</span></button>`).join("");
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;pf=b.dataset.k;open=false;renderPubs()});
+more.addEventListener("click",()=>{open=!open;renderPubs();if(!open)document.getElementById("publications").scrollIntoView()});
+renderPubs();
+
+const cm=document.getElementById("copyMail"),cpd=document.getElementById("copied");
+cm.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("a.aiash@au.edu.kw");cpd.textContent="Copied"}catch(e){cpd.textContent="a.aiash@au.edu.kw"}setTimeout(()=>cpd.textContent="",2500)});
+
+/* ---------- Hero: driving-simulator scene with driver monitoring ---------- */
+const cv=document.getElementById("road"),cx=cv.getContext("2d");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const spdEl=document.getElementById("spd"),gazeEl=document.getElementById("gaze"),handsEl=document.getElementById("hands");
+let W=0,H=0,hz=0,f=0,vx=0,wide=true;
+const camH=1.3,VMAX=16.7;
+let s=0,v=12,t=0,camX=0,camXT=0,steer=0;
+let J=110,phase="green",phaseT=0,redStart=-99;
+let carZ=40,carV=13;
+const fitScene=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);wide=W>900;hz=H*.40;f=H*.95;vx=wide?W*.67:W*.5};
+const P=(x,z,y=0)=>[vx+f*(x-camX)/z,hz+f*(camH-y)/z,f/z];
+const ads=[["#e8432f","SUMMER SALE","Up to 50% off"],["#14213d","NEW PHONE","Pre-order now"],["#f4b400","FAST FOOD","Open 24 hours"],["#0f7b5c","DRIVE SAFE","Eyes on the road"],["#7a2bbf","CAR LOANS","0% for 12 months"]];
+const peds=[{d:0,dir:-1,c:"#f2f2f2",sp:1.25,x0:6.5},{d:1.4,dir:-1,c:"#1d1d1d",sp:1.05,x0:7.2},{d:.6,dir:1,c:"#3d6fb6",sp:1.35,x0:-8.5},{d:2.6,dir:1,c:"#c0563a",sp:1.15,x0:-9}];
+let gx=0,gy=0,gT="road",gTimer=0,gTarget=null,glance=0,trail=[],blink=0,hands=2,handT=0;
+
+function quad(a,b,c,d,fill){cx.fillStyle=fill;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.lineTo(c[0],c[1]);cx.lineTo(d[0],d[1]);cx.closePath();cx.fill()}
+function band(x1,x2,z1,z2,fill,y=0){quad(P(x1,z1,y),P(x2,z1,y),P(x2,z2,y),P(x1,z2,y),fill)}
+
+function drawSky(){
+  const g=cx.createLinearGradient(0,0,0,hz);g.addColorStop(0,"#27365c");g.addColorStop(.6,"#c9725a");g.addColorStop(1,"#f2b36b");
+  cx.fillStyle=g;cx.fillRect(0,0,W,hz+1);
+  cx.fillStyle="#3a3343";for(let i=0;i<22;i++){const bw=30+(i*37)%60,bh=14+(i*53)%70,x=((i*97)%(W+80))-40;cx.fillRect(x,hz-bh,bw,bh)}
+  cx.fillStyle="#5a4b52";cx.fillRect(0,hz-2,W,3);
+  cx.fillStyle="#8c7a63";cx.fillRect(0,hz,W,H-hz);
+}
+function drawRoad(){
+  const N=2.2,F=400;
+  band(-14,14,N,F,"#9a8a73");
+  band(-8.5,-5.25,N,F,"#b9b2a6");band(1.75,5,N,F,"#b9b2a6");
+  band(-5.25,1.75,N,F,"#3b3d42");
+  band(1.65,1.75,N,F,"#e8e8e8");band(-5.25,-5.15,N,F,"#e8e8e8");
+  const off=s%9;for(let k=0;k<40;k++){const z1=k*9-off+N;if(z1<N)continue;band(-1.82,-1.68,Math.max(z1,N),z1+3,"#f2f2f2")}
+  const d=J-s;
+  if(d>-14&&d<F){
+    band(-40,40,Math.max(d+4,N),d+16,"#3b3d42");
+    band(-40,-8.5,Math.max(d+4,N),d+16,"#3b3d42");
+    if(d+1>N)band(-5.25,1.75,Math.max(d-.4,N),d,"#f2f2f2");
+    for(let x=-5;x<1.75;x+=1){band(x,x+.55,Math.max(d+.6,N),d+3.6,"#e9e9e9")}
+  }
+}
+function building(x,z1,z2,h,col,seed){if(z2<30)return;z1=Math.max(z1,30);quad(P(x,z1,0),P(x,z1,h),P(x,z2,h),P(x,z2,0),col);
+  const top=P(x,z2,h);if(top[2]<1.5)return;
+  for(let z=z1+2;z<z2-1;z+=4)for(let y=3;y<h-1;y+=3.6){if(((z*7+y*13+seed)|0)%3===0)continue;const q=P(x,z,y),sc=q[2];cx.fillStyle=((z+y+seed)|0)%5===0?"rgba(255,226,160,.9)":"rgba(40,40,52,.55)";cx.fillRect(q[0]-sc*.6,q[1]-sc*1.4,sc*1.2*(x>0?1:-1)*.6+sc*.6,sc*1.4)}}
+function pole(x,z,h,col,w=.15){const a=P(x,z,0),b=P(x,z,h);cx.strokeStyle=col;cx.lineWidth=Math.max(1,a[2]*w);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke();return b}
+function billboard(x,z,i){const ad=ads[i%ads.length];pole(x-1.8,z,4,"#555");pole(x+1.8,z,4,"#555");
+  const a=P(x-3.6,z,8.2),b=P(x+3.6,z,4),w=b[0]-a[0],h=b[1]-a[1];cx.fillStyle="#222";cx.fillRect(a[0]-2,a[1]-2,w+4,h+4);cx.fillStyle=ad[0];cx.fillRect(a[0],a[1],w,h);
+  if(h>9){cx.fillStyle="#fff";cx.textAlign="center";cx.font=`800 ${h*.34}px Overpass,sans-serif`;cx.fillText(ad[1],a[0]+w/2,a[1]+h*.48);cx.font=`600 ${h*.2}px Overpass,sans-serif`;cx.fillText(ad[2],a[0]+w/2,a[1]+h*.8)}
+  return [a[0]+w/2,a[1]+h/2]}
+function lamp(x,z){const top=pole(x,z,6,"#4b4b52");const r=Math.max(2,top[2]*.35);const g=cx.createRadialGradient(top[0],top[1],0,top[0],top[1],r*5);g.addColorStop(0,"rgba(255,220,150,.9)");g.addColorStop(1,"rgba(255,220,150,0)");cx.fillStyle=g;cx.fillRect(top[0]-r*5,top[1]-r*5,r*10,r*10)}
+function trafficLight(x,z){pole(x,z,4.4,"#2b2b2b",.14);const a=P(x-.35,z,5.9,0),b=P(x+.35,z,4.3),w=b[0]-a[0],h=b[1]-a[1];cx.fillStyle="#151515";cx.fillRect(a[0],a[1],w,h);
+  const on={red:0,amber:1,green:2}[phase],cols=["#ff3b30","#ffb000","#2fd35c"];
+  for(let k=0;k<3;k++){const cy=a[1]+h*(.18+k*.32),r=w*.3;cx.fillStyle=k===on?cols[k]:"#333";cx.beginPath();cx.arc(a[0]+w/2,cy,Math.max(1,r),0,7);cx.fill();
+    if(k===on){const g=cx.createRadialGradient(a[0]+w/2,cy,0,a[0]+w/2,cy,r*5);g.addColorStop(0,cols[k]+"aa");g.addColorStop(1,cols[k]+"00");cx.fillStyle=g;cx.fillRect(a[0]+w/2-r*5,cy-r*5,r*10,r*10)}}
+  return [a[0]+w/2,a[1]+h/2]}
+function person(x,z,c,ph){const p=P(x,z,0),sc=p[2];if(sc<1.2)return null;const hgt=1.7*sc,sw=Math.sin(ph)*.25*sc;
+  cx.strokeStyle="#2a2a2a";cx.lineWidth=Math.max(1,.13*sc);cx.beginPath();cx.moveTo(p[0],p[1]-hgt*.48);cx.lineTo(p[0]+sw,p[1]);cx.moveTo(p[0],p[1]-hgt*.48);cx.lineTo(p[0]-sw,p[1]);cx.stroke();
+  cx.fillStyle=c;cx.beginPath();cx.moveTo(p[0]-.22*sc,p[1]-hgt*.86);cx.lineTo(p[0]+.22*sc,p[1]-hgt*.86);cx.lineTo(p[0]+.26*sc,p[1]-hgt*.42);cx.lineTo(p[0]-.26*sc,p[1]-hgt*.42);cx.closePath();cx.fill();
+  cx.fillStyle="#c79b7a";cx.beginPath();cx.arc(p[0],p[1]-hgt*.93,.12*sc,0,7);cx.fill();return [p[0],p[1]-hgt*.7]}
+function carRear(x,z,brake){const a=P(x-.9,z,1.45),b=P(x+.9,z,0),w=b[0]-a[0],h=b[1]-a[1];if(w<3)return null;
+  cx.fillStyle="#d9dde3";cx.fillRect(a[0],a[1]+h*.05,w,h*.8);cx.fillStyle="#2b3440";cx.fillRect(a[0]+w*.12,a[1]+h*.1,w*.76,h*.28);
+  cx.fillStyle="#111";cx.fillRect(a[0]+w*.05,a[1]+h*.85,w*.18,h*.15);cx.fillRect(a[0]+w*.77,a[1]+h*.85,w*.18,h*.15);
+  cx.fillStyle=brake?"#ff2a2a":"#a3161b";cx.fillRect(a[0]+w*.02,a[1]+h*.45,w*.16,h*.1);cx.fillRect(a[0]+w*.82,a[1]+h*.45,w*.16,h*.1);
+  if(brake){cx.fillStyle="rgba(255,40,40,.25)";cx.fillRect(a[0]-w*.05,a[1]+h*.38,w*1.1,h*.24)}return [a[0]+w/2,a[1]+h/2]}
+function crossCar(x,z){const a=P(x-2.1,z,1.4),b=P(x+2.1,z,0);if(a[2]<2)return;const w=b[0]-a[0],h=b[1]-a[1];cx.fillStyle="#3c6fb4";cx.fillRect(a[0],a[1]+h*.35,w,h*.5);cx.fillRect(a[0]+w*.22,a[1],w*.55,h*.4);cx.fillStyle="#9fc3e6";cx.fillRect(a[0]+w*.27,a[1]+h*.06,w*.45,h*.27);cx.fillStyle="#111";cx.beginPath();cx.arc(a[0]+w*.22,a[1]+h*.85,h*.15,0,7);cx.arc(a[0]+w*.78,a[1]+h*.85,h*.15,0,7);cx.fill()}
+
+function drawWorld(targets){
+  const items=[];
+  const bOff=s%55;for(let k=0;k<9;k++){const z=k*55-bOff+12;items.push({z,fn:()=>{const kk=k+Math.floor(s/55);building(20,z,z+40,9+(kk%4)*4,kk%2?"#7a6a62":"#6a5d63",kk);building(-22,z+10,z+45,8+(kk%3)*5,kk%2?"#5f5560":"#6d6058",kk+3)}})}
+  const lOff=s%30;for(let k=0;k<14;k++){const z=k*30-lOff+4;if(z>2.5)items.push({z,fn:()=>{lamp(5.6,z);lamp(-8.9,z)}})}
+  const adOff=s%95;for(let k=0;k<5;k++){const z=k*95-adOff+30,i=k+Math.floor(s/95);if(z>3)items.push({z,fn:()=>{const c=billboard(8,z,i);const dwp=Math.min(270,Math.max(170,W*.2));if(z>22&&z<110&&!(c[0]>W-dwp-40&&c[1]<dwp*.78+40))targets.billboard=c;}})}
+  const d=J-s;
+  if(d>-3&&d<250){
+    items.push({z:d+17,fn:()=>{const c=trafficLight(2.9,d+17);if(d>-2&&d<120)targets.light=c}});items.push({z:d+17,fn:()=>trafficLight(-6,d+17)});
+    if(phase==="red"){const tt=t-redStart;let pc=null;
+      peds.forEach(p=>{const x=p.x0+p.dir*p.sp*(tt-p.d);if(tt>p.d&&Math.abs(x)<10){items.push({z:d+2.1,fn:()=>{const r=person(x,d+2.1,p.c,tt*5+p.d);if(r&&!pc)pc=r;targets.ped=pc}})}});
+      const cxp=-30+(tt*9)%60;items.push({z:d+10,fn:()=>crossCar(cxp,d+10)});}
+  }
+  const cz=carZ-s;if(cz>3&&cz<160)items.push({z:cz,fn:()=>{const c=carRear(-3.5,cz,carV<v-0.5||phase!=="green");if(c&&cz<80)targets.car=c}});
+  items.sort((a,b)=>b.z-a.z).forEach(o=>o.fn());
+}
+
+function drawCockpit(){
+  const wx=wide?W*.78:W*.5,R=Math.min(W*.14,H*.27),wy=H+R*.12;
+  const g=cx.createLinearGradient(0,H*.8,0,H);g.addColorStop(0,"#1b1d22");g.addColorStop(1,"#0b0c0f");cx.fillStyle=g;
+  cx.beginPath();cx.moveTo(0,H*.86);cx.quadraticCurveTo(W*.5,H*.76,W,H*.86);cx.lineTo(W,H);cx.lineTo(0,H);cx.closePath();cx.fill();
+  cx.fillStyle="#0e1a24";const cw=R*.7,ch=R*.24;cx.beginPath();cx.roundRect?cx.roundRect(wx-cw/2,wy-R*.98,cw,ch,8):cx.rect(wx-cw/2,wy-R*.98,cw,ch);cx.fill();
+  cx.fillStyle="#7fe0ff";cx.textAlign="center";cx.font=`800 ${ch*.48}px Overpass,sans-serif`;cx.fillText(Math.round(v*3.6)+" km/h",wx,wy-R*.98+ch*.68);
+  cx.save();cx.translate(wx,wy);cx.rotate(steer*.6);
+  cx.strokeStyle="#16171a";cx.lineWidth=R*.16;cx.beginPath();cx.arc(0,0,R,0,7);cx.stroke();
+  cx.strokeStyle="#2a2c31";cx.lineWidth=R*.05;cx.beginPath();cx.arc(0,0,R*1.02,Math.PI*1.1,Math.PI*1.9);cx.stroke();
+  cx.strokeStyle="#16171a";cx.lineWidth=R*.12;cx.beginPath();cx.moveTo(-R,0);cx.lineTo(R,0);cx.stroke();
+  cx.fillStyle="#222429";cx.beginPath();cx.arc(0,0,R*.3,0,7);cx.fill();
+  const hand=(ang,ok,lift)=>{const hx=Math.cos(ang)*R,hy=Math.sin(ang)*R;cx.save();cx.translate(hx,hy+lift);cx.rotate(ang+Math.PI/2);
+    cx.fillStyle="#c58c66";cx.beginPath();cx.ellipse(0,0,R*.13,R*.1,0,0,7);cx.fill();cx.fillStyle="#b07a56";for(let k=-1;k<=1;k++){cx.beginPath();cx.ellipse(k*R*.06,-R*.08,R*.03,R*.05,0,0,7);cx.fill()}
+    cx.fillStyle="#2b3a55";cx.fillRect(-R*.1,R*.06,R*.2,R*.45);cx.restore();
+    cx.strokeStyle=ok?"#3ddc78":"#ffb000";cx.lineWidth=2;cx.setLineDash([5,4]);cx.strokeRect(hx-R*.2,hy+lift-R*.18,R*.4,R*.36);cx.setLineDash([]);
+    cx.fillStyle=ok?"#3ddc78":"#ffb000";cx.font=`700 ${Math.max(10,R*.085)}px ui-monospace,Menlo,monospace`;cx.textAlign="center";cx.fillText(ok?"HAND ON":"HAND OFF",hx,hy+lift-R*.22)};
+  const off=hands<2,lift=off?Math.min(1,handT/0.5)*R*.55:0;
+  hand(Math.PI*1.18,true,0);
+  if(off){cx.restore();cx.save();cx.translate(wx,wy);const hx=Math.cos(Math.PI*1.82)*R+R*.25,hy=Math.sin(Math.PI*1.82)*R+lift;cx.fillStyle="#111";cx.fillRect(hx-R*.07,hy-R*.2,R*.14,R*.24);cx.fillStyle="#5ab0ff";cx.fillRect(hx-R*.055,hy-R*.18,R*.11,R*.19);cx.restore();cx.save();cx.translate(wx,wy);hand(Math.PI*1.82,false,lift)}
+  else hand(Math.PI*1.82,true,0);
+  cx.restore();
+}
+
+function drawDMS(gazeName,alert){
+  const dw=Math.min(270,Math.max(170,W*.2)),dh=dw*.78,x=W-dw-16,y=16;
+  cx.fillStyle="rgba(10,14,20,.88)";cx.strokeStyle=alert?"#ffb000":"#3ddc78";cx.lineWidth=1.5;cx.beginPath();cx.roundRect?cx.roundRect(x,y,dw,dh,10):cx.rect(x,y,dw,dh);cx.fill();cx.stroke();
+  cx.fillStyle="#9fb0c4";cx.font=`700 ${dw*.045}px ui-monospace,Menlo,monospace`;cx.textAlign="left";cx.fillText("DRIVER MONITORING · IR CAM",x+10,y+dw*.08);
+  cx.fillStyle="#e33";cx.beginPath();cx.arc(x+dw-14,y+dw*.065,3.5,0,7);cx.fill();
+  const fx=x+dw*.32,fy=y+dh*.56,fr=dh*.3;
+  cx.fillStyle="#262b33";cx.beginPath();cx.ellipse(fx,fy+fr*1.25,fr*1.25,fr*.6,0,Math.PI,0);cx.fill();
+  cx.fillStyle="#7b8794";cx.beginPath();cx.ellipse(fx,fy,fr*.78,fr,0,0,7);cx.fill();
+  cx.fillStyle="#2c3139";cx.beginPath();cx.ellipse(fx,fy-fr*.62,fr*.8,fr*.45,0,Math.PI,0);cx.fill();
+  const dx=Math.max(-1,Math.min(1,(gx-vx)/(W*.35))),dy=Math.max(-1,Math.min(1,(gy-hz)/(H*.3)));
+  const closed=blink>0;
+  [-1,1].forEach(sd=>{const ex=fx+sd*fr*.34,ey=fy-fr*.12;cx.fillStyle="#dfe6ee";
+    if(closed){cx.strokeStyle="#1a1d22";cx.lineWidth=2;cx.beginPath();cx.moveTo(ex-fr*.16,ey);cx.lineTo(ex+fr*.16,ey);cx.stroke()}
+    else{cx.beginPath();cx.ellipse(ex,ey,fr*.16,fr*.09,0,0,7);cx.fill();cx.fillStyle="#111";cx.beginPath();cx.arc(ex+dx*fr*.08,ey+dy*fr*.04,fr*.055,0,7);cx.fill()}
+    cx.strokeStyle=alert?"#ffb000":"#3ddc78";cx.lineWidth=1.2;cx.strokeRect(ex-fr*.24,ey-fr*.17,fr*.48,fr*.34)});
+  cx.strokeStyle="rgba(61,220,120,.6)";cx.lineWidth=1;cx.setLineDash([3,3]);cx.strokeRect(fx-fr*.9,fy-fr*1.12,fr*1.8,fr*2.1);cx.setLineDash([]);
+  cx.strokeStyle=alert?"#ffb000":"#7fe0ff";cx.lineWidth=1.5;cx.beginPath();cx.moveTo(fx,fy-fr*.12);cx.lineTo(fx+dx*fr*1.1,fy-fr*.12+dy*fr*.5);cx.stroke();
+  const tx=x+dw*.6,lh=dh*.15;cx.font=`700 ${dw*.046}px ui-monospace,Menlo,monospace`;
+  const row=(k,l,val,ok)=>{cx.fillStyle="#7c8a9a";cx.fillText(l,tx,y+dh*.3+k*lh);cx.fillStyle=ok?"#3ddc78":"#ffb000";cx.fillText(val,tx,y+dh*.3+k*lh+lh*.5)};
+  row(0,"EYES",closed?"BLINK":gazeName,!alert);
+  row(1,"HANDS",hands+"/2 WHEEL",hands===2);
+  row(2,"GLANCE",glance.toFixed(1)+" s",glance<1.5);
+  row(3,"ATTENTION",alert||hands<2?"LOW":"OK",!(alert||hands<2));
+}
+
+function pickGaze(tg){
+  const opts=[["road",5]];if(tg.billboard)opts.push(["billboard",2.5]);if(tg.light)opts.push(["traffic light",2]);if(tg.ped)opts.push(["pedestrian",4]);if(tg.car)opts.push(["vehicle",1.5]);opts.push(["mirror",.6]);
+  let r=Math.random()*opts.reduce((a,o)=>a+o[1],0);for(const o of opts){r-=o[1];if(r<=0)return o[0]}return "road"}
+function gazePoint(name,tg){if(name==="mirror")return [wide?W*.97:W*.94,hz+H*.14];if(name!=="road"&&tg[name==="traffic light"?"light":name==="pedestrian"?"ped":name])return tg[name==="traffic light"?"light":name==="pedestrian"?"ped":name];return [vx+Math.sin(t*.7)*W*.015,hz+H*.06]}
+
+function update(dt){
+  t+=dt;steer+=(camXT*-.5-steer)*.05;camX+=(camXT-camX)*.04;
+  const d=J-s;
+  if(phase==="green"&&d<70&&d>10&&phaseT>3){phase="amber";phaseT=0}
+  else if(phase==="amber"&&phaseT>2.2){phase="red";phaseT=0;redStart=t}
+  else if(phase==="red"&&phaseT>9){phase="green";phaseT=0}
+  phaseT+=dt;
+  if(d<-16){J=s+190+Math.random()*80;phase="green";phaseT=0}
+  let vt=VMAX;if(phase!=="green"&&d>3){vt=Math.min(VMAX,Math.sqrt(2*2.6*Math.max(0,d-4.5)))}
+  v+=Math.max(-5*dt,Math.min(2.2*dt,vt-v));v=Math.max(0,v);s+=v*dt;
+  let ct=v>1?v+Math.sin(t*.4)*1.2:0;if(phase!=="green"&&carZ<J-1){ct=Math.min(ct,Math.sqrt(2*3*Math.max(0,J-2-carZ)))}else if(phase==="green")ct=Math.max(ct,10);
+  carV+=Math.max(-5*dt,Math.min(2*dt,ct-carV));carZ+=Math.max(0,carV)*dt;if(carZ-s>150)carZ=s+8;if(carZ-s<2)carZ=s+90;
+  blink=blink>0?blink-dt:(Math.random()<dt*.25?.15:0);
+  handT+=dt;if(hands===2&&handT>11&&v>5){hands=1;handT=0}else if(hands===1&&handT>2.6){hands=2;handT=0}
+}
+
+function frame(dt){
+  update(dt);
+  const tg={};drawSky();drawRoad();drawWorld(tg);
+  gTimer-=dt;if(gTimer<=0||(gT!=="road"&&gT!=="mirror"&&!tg[gT==="traffic light"?"light":gT==="pedestrian"?"ped":gT])){
+    const prev=gT;gT=prev!=="road"?"road":pickGaze(tg);gTimer=gT==="road"?1.4+Math.random()*1.6:gT==="billboard"?1.4+Math.random()*1.1:.8+Math.random()*.9;trail.push([gx,gy]);if(trail.length>6)trail.shift()}
+  const [tx,ty]=gazePoint(gT,tg);gx+=(tx-gx)*.3;gy+=(ty-gy)*.3;
+  const offRoad=gT==="billboard"||gT==="mirror";glance=offRoad?glance+dt:Math.max(0,glance-dt*3);const alert=gT==="billboard"&&glance>1.5;
+  cx.setLineDash([4,5]);cx.strokeStyle="rgba(127,224,255,.55)";cx.lineWidth=1.3;cx.beginPath();trail.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.lineTo(gx,gy);cx.stroke();cx.setLineDash([]);
+  trail.forEach(p=>{cx.fillStyle="rgba(127,224,255,.5)";cx.beginPath();cx.arc(p[0],p[1],3,0,7);cx.fill()});
+  const col=alert?"#ffb000":"#3ddc78";cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();cx.arc(gx,gy,15,0,7);cx.stroke();cx.beginPath();cx.moveTo(gx-22,gy);cx.lineTo(gx-9,gy);cx.moveTo(gx+9,gy);cx.lineTo(gx+22,gy);cx.moveTo(gx,gy-22);cx.lineTo(gx,gy-9);cx.moveTo(gx,gy+9);cx.lineTo(gx,gy+22);cx.stroke();
+  cx.fillStyle=col;cx.font="700 11px ui-monospace,Menlo,monospace";cx.textAlign="left";cx.fillText((alert?"DISTRACTION · ":"GAZE · ")+gT.toUpperCase(),gx+20,gy-18);
+  drawCockpit();drawDMS({"traffic light":"LIGHT","pedestrian":"PEDESTRIAN"}[gT]||gT.toUpperCase(),alert);
+  if(spdEl){spdEl.textContent=Math.round(v*3.6);gazeEl.textContent=alert?"DISTRACTED":gT==="road"?"ON ROAD":gT.toUpperCase();handsEl.textContent=hands+"/2"}
+}
+addEventListener("pointermove",e=>{camXT=(e.clientX/innerWidth-.5)*.9});
+const ro=new ResizeObserver(()=>{fitScene();gx=vx;gy=hz+H*.06;frame(0)});ro.observe(cv);
+let last=0;
+function loop(ts){const dt=Math.min(.05,(ts-(last||ts))/1000);if(ts-last>30||!last){frame(dt||.016);last=ts}requestAnimationFrame(loop)}
+fitScene();gx=vx;gy=hz+H*.06;
+if(still){s=60;v=0;phase="red";redStart=-3;t=0;J=s+9;frame(0)}else requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
